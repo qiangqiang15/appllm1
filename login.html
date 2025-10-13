@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>账户登录</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+            font-family: "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #3f87a6, #ebf8e1 40%, #f69d3c);
+        }
+
+        .login-card {
+            width: min(420px, 92vw);
+            border-radius: 18px;
+            padding: 42px 48px;
+            box-sizing: border-box;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 28px 60px rgba(31, 47, 70, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            margin: 0 0 32px;
+            font-size: 1.9rem;
+            text-align: center;
+            letter-spacing: 0.08em;
+            color: #1c3144;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #1c3144;
+        }
+
+        .input-group {
+            margin-bottom: 24px;
+        }
+
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 1rem;
+            border-radius: 10px;
+            border: 1px solid rgba(28, 49, 68, 0.2);
+            box-sizing: border-box;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            background: rgba(255, 255, 255, 0.85);
+        }
+
+        input[type="email"]:focus,
+        input[type="password"]:focus {
+            outline: none;
+            border-color: #3f87a6;
+            box-shadow: 0 0 0 3px rgba(63, 135, 166, 0.2);
+        }
+
+        .form-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            font-size: 0.95rem;
+        }
+
+        .form-footer label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .form-footer a {
+            color: #3f87a6;
+            text-decoration: none;
+        }
+
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px 16px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #fff;
+            background: linear-gradient(135deg, #3f87a6, #5fa2be);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 12px 20px rgba(63, 135, 166, 0.3);
+        }
+
+        .divider {
+            position: relative;
+            text-align: center;
+            margin: 28px 0 18px;
+            color: rgba(28, 49, 68, 0.55);
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            width: 42%;
+            height: 1px;
+            background: rgba(28, 49, 68, 0.2);
+        }
+
+        .divider::before {
+            left: 0;
+        }
+
+        .divider::after {
+            right: 0;
+        }
+
+        .social-login {
+            display: grid;
+            gap: 12px;
+        }
+
+        .social-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            border: 1px solid rgba(28, 49, 68, 0.15);
+            background: rgba(255, 255, 255, 0.8);
+            color: #1c3144;
+            font-weight: 600;
+            cursor: pointer;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .social-button:hover {
+            border-color: rgba(63, 135, 166, 0.6);
+            box-shadow: 0 8px 18px rgba(31, 47, 70, 0.15);
+        }
+
+        .error-message {
+            margin-bottom: 20px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            background: rgba(244, 67, 54, 0.08);
+            color: #c62828;
+            border: 1px solid rgba(244, 67, 54, 0.25);
+            display: none;
+        }
+
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 32px 28px;
+            }
+
+            h1 {
+                font-size: 1.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="login-card" role="main">
+        <h1>欢迎回来</h1>
+        <p class="error-message" id="error" role="alert">请输入有效的邮箱地址和至少 6 位的密码。</p>
+        <form id="login-form" novalidate>
+            <div class="input-group">
+                <label for="email">邮箱</label>
+                <input type="email" id="email" name="email" autocomplete="username" placeholder="your@email.com" required />
+            </div>
+            <div class="input-group">
+                <label for="password">密码</label>
+                <input type="password" id="password" name="password" autocomplete="current-password" minlength="6" placeholder="请输入密码" required />
+            </div>
+            <div class="form-footer">
+                <label>
+                    <input type="checkbox" name="remember" /> 记住我
+                </label>
+                <a href="#" aria-label="找回密码">忘记密码？</a>
+            </div>
+            <button type="submit">登录</button>
+        </form>
+        <div class="divider">或使用以下方式登录</div>
+        <div class="social-login">
+            <button type="button" class="social-button" aria-label="使用微信登录">微信登录</button>
+            <button type="button" class="social-button" aria-label="使用企业邮箱登录">企业邮箱登录</button>
+        </div>
+    </main>
+
+    <script>
+        const form = document.getElementById('login-form');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const errorMessage = document.getElementById('error');
+
+        form.addEventListener('submit', (event) => {
+            event.preventDefault();
+
+            const emailValid = emailInput.value.trim() !== '' && emailInput.checkValidity();
+            const passwordValid = passwordInput.value.trim().length >= 6;
+
+            if (!emailValid || !passwordValid) {
+                errorMessage.style.display = 'block';
+                return;
+            }
+
+            errorMessage.style.display = 'none';
+
+            const formData = {
+                email: emailInput.value.trim(),
+                remember: form.remember.checked,
+            };
+
+            alert(`欢迎登录：${formData.email}`);
+            form.reset();
+        });
+    </script>
+</body>
+</html>
